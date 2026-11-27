@@ -1,0 +1,27 @@
+# 打包配置：npm run dist 会生成 Windows 安装包（release 文件夹里）
+appId: io.github.tokdeck
+productName: TokDeck
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+# node-pty 是原生模块，不能放进 asar 压缩包里
+asarUnpack:
+  - node_modules/node-pty/**
+# 状态栏接收器和图标放在安装目录的 resources 文件夹里
+extraResources:
+  - from: resources/bin
+    to: bin
+  - from: resources/icons
+    to: icons
+# node-pty 自带预编译文件，不需要重新编译（也就不需要装 VS 生成工具）
+npmRebuild: false
+win:
+  target: nsis
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
